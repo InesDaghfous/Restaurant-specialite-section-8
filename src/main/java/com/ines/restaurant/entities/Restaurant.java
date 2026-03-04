@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 @Entity
 public class Restaurant {
 	@Id
@@ -15,6 +16,8 @@ public class Restaurant {
 	private String nomRestaurant;
 	private Double noteMoyenne;
 	private Date dateOuverture;
+	@ManyToOne
+	private Specialite specialite;
 	public Long getIdRestaurant() {
 		return idRestaurant;
 	}
@@ -53,6 +56,12 @@ public class Restaurant {
 	public String toString() {
 		return "Restaurant [idRestaurant=" + idRestaurant + ", nomRestaurant=" + nomRestaurant +",noteMoyenne="
 				+ noteMoyenne + ", dateOuverture=" + dateOuverture + "]";
+	}
+	public Specialite getSpecialite() {
+		return specialite;
+	}
+	public void setSpecialite(Specialite specialite) {
+		this.specialite = specialite;
 	}
 	
 	

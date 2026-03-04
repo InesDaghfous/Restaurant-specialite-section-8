@@ -9,6 +9,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.domain.Page;
 
 import com.ines.restaurant.entities.Restaurant;
+import com.ines.restaurant.entities.Specialite;
 import com.ines.restaurant.repos.RestaurantRepository;
 import com.ines.restaurant.service.RestaurantService;
 
@@ -64,11 +65,72 @@ class RestaurantsApplicationTests {
 	System.out.println(prods.getTotalPages());
 	prods.getContent().forEach(p -> {System.out.println(p.toString());
 	 });
-	/*ou bien
-	for (Produit p : prods.getContent())
+	
+	}
+	@Test
+	public void testFindRestaurantByNom()
+	{
+	List<Restaurant> restos = restaurantRepository.findByNomRestaurant("Starbucks");
+	for(Restaurant r:restos) {
+		System.out.println(r);
+	}
+	}
+	@Test
+	public void testFindRestaurantByNomContains()
+	{
+	List<Restaurant> restos = restaurantRepository.findByNomRestaurantContains("S");
+	for(Restaurant r:restos) {
+		System.out.println(r);
+	}
+	}
+	@Test
+	public void testfindByNomPrix()
+	{
+	List<Restaurant> prods = restaurantRepository.findByNomNote("NineTen", 2.0);
+	for (Restaurant p : prods)
 	{
 	System.out.println(p);
-	} */
 	}
+	}
+	@Test
+	public void testfindByCategorie()
+	{
+	Specialite spe = new Specialite();
+	spe.setIdSp(1L);
+	List<Restaurant> prods = restaurantRepository.findBySpecialite(spe);
+	for (Restaurant p : prods)
+	{
+	System.out.println(p);
+	}
+	}
+	@Test
+	public void findBySpecialiteIdSp()
+	{
+	List<Restaurant> prods = restaurantRepository.findBySpecialiteIdSp(1L);
+	for (Restaurant p : prods)
+	{
+	System.out.println(p);
+	}
+	 }
+	@Test
+	public void testfindByOrderByNomRestaurantAsc()
+	{
+	List<Restaurant> prods = 
+	restaurantRepository.findByOrderByNomRestaurantAsc();
+	for (Restaurant p : prods)
+	{
+	System.out.println(p);
+	}
+	}
+	@Test
+	public void trierRestaurantNomsNoteMoyenne()
+	{
+	List<Restaurant> prods = restaurantRepository.trierRestaurantNomsNoteMoyenne();
+	for (Restaurant p : prods)
+	{
+	System.out.println(p);
+	}
+	}
+	
 
 }

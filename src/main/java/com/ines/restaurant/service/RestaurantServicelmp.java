@@ -8,6 +8,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import com.ines.restaurant.entities.Restaurant;
+import com.ines.restaurant.entities.Specialite;
 import com.ines.restaurant.repos.RestaurantRepository;
 @Service
 public class RestaurantServicelmp implements RestaurantService {
@@ -52,6 +53,48 @@ public class RestaurantServicelmp implements RestaurantService {
 	public Page<Restaurant> getAllRestaurantParPage(int page, int size) {
 		return restaurantRepository.findAll(PageRequest.of(page, size));
 		
+	}
+
+	@Override
+	public List<Restaurant> findByNomRestaurant(String nom) {
+		
+		return restaurantRepository.findByNomRestaurant(nom);
+	}
+
+	@Override
+	public List<Restaurant> findByNomRestaurantContains(String nom) {
+		
+		return restaurantRepository.findByNomRestaurantContains(nom);
+	}
+
+	@Override
+	public List<Restaurant> findByNomNote(String nom, Double note) {
+		
+		return restaurantRepository.findByNomNote(nom, note);
+	}
+
+	@Override
+	public List<Restaurant> findBySpecialite(Specialite specialite) {
+		
+		return restaurantRepository.findBySpecialite(specialite);
+	}
+
+	@Override
+	public List<Restaurant> findBySpecialiteIdSp(Long id) {
+	
+		return restaurantRepository.findBySpecialiteIdSp(id);
+	}
+
+	@Override
+	public List<Restaurant> findByOrderByNomRestaurantAsc() {
+		
+		return restaurantRepository.findByOrderByNomRestaurantAsc();
+	}
+
+	@Override
+	public List<Restaurant> trierRestaurantNomsNoteMoyenne() {
+		
+		return restaurantRepository.trierRestaurantNomsNoteMoyenne();
 	}
 	
 
