@@ -28,7 +28,7 @@ class RestaurantsApplicationTests {
 	@Test
 	public void testFindRestaurant()
 	{
-	Restaurant r = restaurantRepository.findById(1L).get();
+	Restaurant r = restaurantRepository.findById(6L).get();
 	System.out.println(r);
 	}
 	@Test
@@ -93,12 +93,12 @@ class RestaurantsApplicationTests {
 	}
 	}
 	@Test
-	public void testfindByCategorie()
+	public void testfindBySpecialite()
 	{
 	Specialite spe = new Specialite();
 	spe.setIdSp(1L);
-	List<Restaurant> prods = restaurantRepository.findBySpecialite(spe);
-	for (Restaurant p : prods)
+	List<Restaurant> restos = restaurantRepository.findBySpecialite(spe);
+	for (Restaurant p : restos)
 	{
 	System.out.println(p);
 	}
@@ -106,7 +106,7 @@ class RestaurantsApplicationTests {
 	@Test
 	public void findBySpecialiteIdSp()
 	{
-	List<Restaurant> prods = restaurantRepository.findBySpecialiteIdSp(1L);
+	List<Restaurant> prods = restaurantRepository.findBySpecialiteIdSp(3L);
 	for (Restaurant p : prods)
 	{
 	System.out.println(p);

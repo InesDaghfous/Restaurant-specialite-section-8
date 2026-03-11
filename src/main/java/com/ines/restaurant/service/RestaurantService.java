@@ -22,4 +22,5 @@ public interface RestaurantService {
 	List<Restaurant> findBySpecialiteIdSp(Long id);
 	List<Restaurant> findByOrderByNomRestaurantAsc();
 	List<Restaurant> trierRestaurantNomsNoteMoyenne();
+	List<Specialite> getAllSpecialite();
 }

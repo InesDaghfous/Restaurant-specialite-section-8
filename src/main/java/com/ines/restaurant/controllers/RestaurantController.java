@@ -8,11 +8,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import com.ines.restaurant.entities.Restaurant;
+import com.ines.restaurant.entities.Specialite;
 import com.ines.restaurant.service.RestaurantService;
+
+import jakarta.validation.Valid;
 
 @Controller
 public class RestaurantController {
@@ -35,22 +39,35 @@ public class RestaurantController {
 	}
 
 	@RequestMapping("/showCreate")
-	public String showCreate() {
-		return "createRestaurant";
+	public String showCreate(ModelMap modelMap) {
+		modelMap.addAttribute("restaurant", new Restaurant());
+		List<Specialite> sp = restaurantService.getAllSpecialite();
+		modelMap.addAttribute("specialite", sp);
+		modelMap.addAttribute("mode", "new");
+		return "formRestaurant";
 	}
 
 	@RequestMapping("/saveRestaurant")
-	public String saveRestaurant(@ModelAttribute("restaurant") Restaurant restaurant, @RequestParam("date") String date,
-			ModelMap modelMap) throws ParseException {
-//conversion de la date 
-		SimpleDateFormat dateformat = new SimpleDateFormat("yyyy-MM-dd");
-		Date dateCreation = dateformat.parse(String.valueOf(date));
-		restaurant.setDateOuverture(dateCreation);
-
-		Restaurant saveProduit = restaurantService.saveRestaurant(restaurant);
-		String msg = "restaurant enregistré avec Id " + saveProduit.getIdRestaurant();
-		modelMap.addAttribute("msg", msg);
-		return "createRestaurant";
+	public String saveRestaurant(@Valid Restaurant restaurant,
+			                       BindingResult bindingResult,@RequestParam (name="page",defaultValue = "0") int page,
+			           			@RequestParam (name="size", defaultValue = "2") int size) 
+	{
+		int currentPage;
+		boolean isNew=false;
+		if (bindingResult.hasErrors()) return "formRestaurant";
+		if(restaurant.getIdRestaurant()==null)
+			isNew=true;
+		restaurantService.saveRestaurant(restaurant);
+		if (isNew) //ajout
+		{
+		Page<Restaurant> restos = restaurantService.getAllRestaurantParPage(page, size);
+		currentPage = restos.getTotalPages()-1;
+		}
+		else //modif
+		currentPage=page;
+		return ("redirect:/listeRestaurant?page="+currentPage+"&size="+size);
+		
+		
 	}
 
 	@RequestMapping("/supprimerRestaurant")
@@ -66,10 +83,16 @@ public class RestaurantController {
 	}
 
 	@RequestMapping("/modifierRestaurant")
-	public String editerProduit(@RequestParam("id") Long id, ModelMap modelMap) {
-		Restaurant p = restaurantService.getRestaurant(id);
-		modelMap.addAttribute("restaurant", p);
-		return "editerRestaurant";
+	public String editerProduit(@RequestParam("id") Long id, ModelMap modelMap, @RequestParam (name="page",defaultValue = "0") int page,
+			@RequestParam (name="size", defaultValue = "2") int size){
+		Restaurant r = restaurantService.getRestaurant(id);
+		List<Specialite> sp = restaurantService.getAllSpecialite();
+		modelMap.addAttribute("mode", "edit");
+		modelMap.addAttribute("restaurant", r);
+		modelMap.addAttribute("specialite", sp);
+		modelMap.addAttribute("page", page);
+		modelMap.addAttribute("size", size);
+		return "formRestaurant";
 	}
 
 	@RequestMapping("/updateRestaurant")

@@ -22,7 +22,7 @@ public class RestaurantsApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 		restaurantService.saveRestaurant(new Restaurant("Burger King",4.00,new Date()));
 		restaurantService.saveRestaurant(new Restaurant("Starbucks",3.00,new Date()));
-		restaurantService.saveRestaurant(new Restaurant("Domino’s Pizza",5.00,new Date()));
+		restaurantService.saveRestaurant(new Restaurant("Domino",5.00,new Date()));
 	}
 
 }

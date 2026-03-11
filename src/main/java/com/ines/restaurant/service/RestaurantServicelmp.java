@@ -10,11 +10,13 @@ import org.springframework.stereotype.Service;
 import com.ines.restaurant.entities.Restaurant;
 import com.ines.restaurant.entities.Specialite;
 import com.ines.restaurant.repos.RestaurantRepository;
+import com.ines.restaurant.repos.SpecialiteRepository;
 @Service
 public class RestaurantServicelmp implements RestaurantService {
 	@Autowired
 	RestaurantRepository restaurantRepository;
-
+	@Autowired
+	SpecialiteRepository specialiteRepository;
 	@Override
 	public Restaurant saveRestaurant(Restaurant r) {
 		return restaurantRepository.save(r);
@@ -95,6 +97,11 @@ public class RestaurantServicelmp implements RestaurantService {
 	public List<Restaurant> trierRestaurantNomsNoteMoyenne() {
 		
 		return restaurantRepository.trierRestaurantNomsNoteMoyenne();
+	}
+
+	@Override
+	public List<Specialite> getAllSpecialite() {
+		return specialiteRepository.findAll();
 	}
 	
 
